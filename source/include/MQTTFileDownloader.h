@@ -37,7 +37,7 @@
  * Maximum stream name length.
  *
  * This matches the maximum length of a stream ID accepted by the AWS IoT
- * CreateStream API. Service-generated stream names (AFR_OTA-<uuid>) are 44
+ * CreateStream API. Service-generated stream names (AFR_OTA-\<uuid\>) are 44
  * bytes, but a custom stream ID may be up to 128 bytes.
  * Link - https://docs.aws.amazon.com/iot/latest/apireference/API_CreateStream.html#API_CreateStream_ResponseSyntax
  */
