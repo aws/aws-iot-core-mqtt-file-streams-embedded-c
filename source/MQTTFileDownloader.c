@@ -214,7 +214,9 @@ MQTTFileDownloaderStatus_t mqttDownloader_init( MqttFileDownloaderContext_t * co
     MQTTFileDownloaderStatus_t initStatus = MQTTFileDownloaderSuccess;
 
     if( ( streamName == NULL ) || ( streamNameLength == 0U ) ||
-        ( thingName == NULL ) || ( thingNameLength == 0U ) || ( context == NULL ) )
+        ( streamNameLength > STREAM_NAME_MAX_LEN ) ||
+        ( thingName == NULL ) || ( thingNameLength == 0U ) ||
+        ( thingNameLength > MAX_THINGNAME_LEN ) || ( context == NULL ) )
     {
         initStatus = MQTTFileDownloaderBadParameter;
     }

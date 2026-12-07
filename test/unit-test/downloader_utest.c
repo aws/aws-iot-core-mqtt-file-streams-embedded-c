@@ -184,6 +184,43 @@ void test_init_returnsBadParam_givenZeroThingNameLength( void )
     TEST_ASSERT_EQUAL( MQTTFileDownloaderBadParameter, result );
 }
 
+void test_init_returnsBadParam_givenStreamNameLengthTooLong( void )
+{
+    MqttFileDownloaderContext_t context = { 0 };
+    char longStreamName[ STREAM_NAME_MAX_LEN + 2 ] = { 0 };
+
+    ( void ) memset( longStreamName, ( int32_t ) 'a', STREAM_NAME_MAX_LEN + 1U );
+
+    MQTTFileDownloaderStatus_t result = mqttDownloader_init( &context, longStreamName, STREAM_NAME_MAX_LEN + 1U, thingName, thingNameLength, DATA_TYPE_JSON );
+
+    TEST_ASSERT_EQUAL( MQTTFileDownloaderBadParameter, result );
+}
+
+void test_init_returnsBadParam_givenThingNameLengthTooLong( void )
+{
+    MqttFileDownloaderContext_t context = { 0 };
+    char longThingName[ MAX_THINGNAME_LEN + 2 ] = { 0 };
+
+    ( void ) memset( longThingName, ( int32_t ) 'a', MAX_THINGNAME_LEN + 1U );
+
+    MQTTFileDownloaderStatus_t result = mqttDownloader_init( &context, streamName, streamNameLength, longThingName, MAX_THINGNAME_LEN + 1U, DATA_TYPE_JSON );
+
+    TEST_ASSERT_EQUAL( MQTTFileDownloaderBadParameter, result );
+}
+
+void test_init_returnsSuccess_forMaxLengthStreamName( void )
+{
+    MqttFileDownloaderContext_t context = { 0 };
+    char maxStreamName[ STREAM_NAME_MAX_LEN + 1 ] = { 0 };
+
+    ( void ) memset( maxStreamName, ( int32_t ) 'a', STREAM_NAME_MAX_LEN );
+
+    MQTTFileDownloaderStatus_t result = mqttDownloader_init( &context, maxStreamName, STREAM_NAME_MAX_LEN, thingName, thingNameLength, DATA_TYPE_JSON );
+
+    TEST_ASSERT_EQUAL( MQTTFileDownloaderSuccess, result );
+    TEST_ASSERT_EQUAL_INT( strlen( "$aws/things/thingname/streams/" ) + STREAM_NAME_MAX_LEN + strlen( "/data/json" ), context.topicStreamDataLength );
+}
+
 void test_createGetDataBlockRequest_succeedsForJSONDataType( void )
 {
     char getStreamRequest[ GET_STREAM_REQUEST_BUFFER_SIZE ];
