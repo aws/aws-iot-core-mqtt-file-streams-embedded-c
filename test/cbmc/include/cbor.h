@@ -58,8 +58,8 @@ typedef enum CborError
     CborErrorJsonObjectKeyNotString,
     CborErrorJsonNotImplemented,
 
-    CborErrorOutOfMemory = ( int )( ~0U / 2 + 1 ),
-    CborErrorInternalError = ( int )( ~0U / 2 ) /* INT_MAX on two's complement machines */
+    CborErrorOutOfMemory = ( int ) ( ~0U / 2 + 1 ),
+    CborErrorInternalError = ( int ) ( ~0U / 2 ) /* INT_MAX on two's complement machines */
 } CborError;
 
 typedef enum CborType
